@@ -15,16 +15,17 @@ public class Product {
 	private String description;
 	private String category;
 	private long pricePaise;
-	private boolean active = true;
+	private boolean active;
 
 	protected Product() {
 	} // for JPA
 
-	public Product(String name, String description, String category, long pricePaise) {
+	public Product(String name, String description, String category, long pricePaise, boolean active) {
 		this.name = name;
 		this.description = description;
 		this.category = category;
 		this.pricePaise = pricePaise;
+		this.active = active;
 	}
 
 	public void update(String name, String description, String category, long pricePaise, boolean active) {

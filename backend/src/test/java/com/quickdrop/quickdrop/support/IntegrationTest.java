@@ -10,7 +10,13 @@ import java.util.UUID;
 import com.quickdrop.quickdrop.auth.TokenService;
 import com.quickdrop.quickdrop.auth.User;
 import com.quickdrop.quickdrop.auth.UserRepository;
+import com.quickdrop.quickdrop.catalog.Product;
+import com.quickdrop.quickdrop.catalog.ProductRepository;
+import com.quickdrop.quickdrop.catalog.Store;
+import com.quickdrop.quickdrop.catalog.StoreRepository;
 import com.quickdrop.quickdrop.common.Role;
+import com.quickdrop.quickdrop.inventory.Inventory;
+import com.quickdrop.quickdrop.inventory.InventoryRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -45,6 +51,12 @@ public abstract class IntegrationTest {
 	int port;
 	@Autowired
 	UserRepository userRepository;
+	@Autowired
+	StoreRepository storeRepository;
+	@Autowired
+	ProductRepository productRepository;
+	@Autowired
+	InventoryRepository inventoryRepository;
 	@Autowired
 	TokenService tokenService;
 
@@ -83,6 +95,22 @@ public abstract class IntegrationTest {
 	protected TestUser createUser(Role role, Long storeId) {
 		User user = userRepository.save(new User(unique("user") + "@example.com", "unused", "Test User", role, storeId));
 		return new TestUser(user.getId(), tokenService.createToken(user));
+	}
+
+	protected Long createStore() {
+		return storeRepository.save(new Store(unique("Store"), "Test address")).getId();
+	}
+
+	protected Long createProduct(long pricePaise) {
+		return productRepository.save(new Product(unique("Product"), "Test", "Test", pricePaise, true)).getId();
+	}
+
+	protected void addStock(Long storeId, Long productId, int quantity) {
+		inventoryRepository.save(new Inventory(storeId, productId, quantity));
+	}
+
+	protected int stockOf(Long storeId, Long productId) {
+		return inventoryRepository.findByStoreIdAndProductId(storeId, productId).orElseThrow().getQuantity();
 	}
 
 	protected static String unique(String prefix) {
