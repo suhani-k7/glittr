@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: quickdrop
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quickdrop
+    username: quickdrop
+    password: quickdrop
+  jpa:
+    hibernate:
+      ddl-auto: validate      # Flyway owns the schema; Hibernate only checks it
+    open-in-view: false
+  flyway:
+    enabled: true
