@@ -46,6 +46,9 @@ public class SecurityConfig {
 						.requestMatchers("/api/staff/**").hasRole("STORE_STAFF")
 						.requestMatchers("/api/rider/**").hasRole("RIDER")
 						.requestMatchers(HttpMethod.POST, "/api/orders").hasRole("CUSTOMER")
+						.requestMatchers(HttpMethod.GET, "/api/orders").hasRole("CUSTOMER")
+						.requestMatchers(HttpMethod.POST, "/api/orders/*/cancel")
+						.hasAnyRole("CUSTOMER", "STORE_STAFF", "ADMIN")
 						// Which orders each user may see or cancel is checked in OrderService.
 						.anyRequest().authenticated())
 				.oauth2ResourceServer(oauth2 -> oauth2

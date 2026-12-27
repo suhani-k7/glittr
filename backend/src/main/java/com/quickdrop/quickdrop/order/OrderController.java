@@ -50,4 +50,10 @@ public class OrderController {
 	OrderResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
 		return orderService.get(CurrentUser.from(jwt), id);
 	}
+
+	/** Riders are blocked in SecurityConfig. */
+	@PostMapping("/{id}/cancel")
+	OrderResponse cancel(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+		return orderService.cancel(CurrentUser.from(jwt), id);
+	}
 }
