@@ -1,10 +1,10 @@
 package com.quickdrop.quickdrop;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import com.quickdrop.quickdrop.support.IntegrationTest;
 
-@SpringBootTest
-class QuickdropApplicationTests {
+import org.junit.jupiter.api.Test;
+
+class QuickdropApplicationTests extends IntegrationTest {
 
 	@Test
 	void contextLoads() {

@@ -5,14 +5,15 @@ Goal: learn system design and ecommerce patterns, and have a portfolio project
 for internships and placements.
 
 ## Stack
-- Backend: Spring Boot 3, Java 21, Maven, PostgreSQL, Flyway, Redis
+- Backend: Spring Boot 4.2.1, Java 25, Maven, PostgreSQL, Flyway
 - Frontend: React, TypeScript, Vite
-- Local: Docker Compose
+- Local: PostgreSQL installed on this machine (no Docker). Redis is a later goal.
 
 ## Commands
-- Start DB and Redis: `docker compose up -d`
+- Check Postgres is running: `pg_isready`
 - Run backend: `cd backend && ./mvnw spring-boot:run`
-- Run tests: `cd backend && ./mvnw test`
+- Run tests: `cd backend && ./mvnw test` (wipes and refills the `quickdrop_test` database)
+- Run frontend: `cd frontend && npm run dev`
 
 ## How to work with me
 - I am learning. Before writing code, explain each new concept in plain words.

@@ -1,0 +1,8 @@
+# Local development only. "./mvnw spring-boot:run" turns this profile on (see pom.xml).
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev   # db/dev holds the demo logins
+
+quickdrop:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-do-not-use-in-production}

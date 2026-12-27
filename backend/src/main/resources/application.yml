@@ -11,3 +11,9 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+    locations: classpath:db/migration
+
+quickdrop:
+  jwt:
+    secret: ${JWT_SECRET:}    # no default on purpose: outside "dev" the app refuses to start without it
+    ttl: 24h
