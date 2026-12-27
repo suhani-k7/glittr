@@ -113,6 +113,10 @@ public abstract class IntegrationTest {
 		return inventoryRepository.findByStoreIdAndProductId(storeId, productId).orElseThrow().getQuantity();
 	}
 
+	protected String productName(Long productId) {
+		return productRepository.findById(productId).orElseThrow().getName();
+	}
+
 	protected static String unique(String prefix) {
 		return prefix + "-" + UUID.randomUUID().toString().substring(0, 8);
 	}
