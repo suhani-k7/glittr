@@ -22,7 +22,7 @@ interface Cart extends CartState {
 }
 
 const CartContext = createContext<Cart | null>(null);
-const STORAGE_KEY = 'quickdrop.cart';
+const STORAGE_KEY = 'glittr.cart';
 
 function emptyCart(store: Store | null, pincode: string): CartState {
   return { store, pincode, quantities: {}, idempotencyKey: crypto.randomUUID() };

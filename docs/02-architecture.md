@@ -1,4 +1,4 @@
-# QuickDrop: Architecture
+# Glittr: Architecture
 
 ## Style
 Modular monolith: one Spring Boot app, split into modules with clear boundaries.

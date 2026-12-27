@@ -1,4 +1,4 @@
-# QuickDrop
+# Glittr
 
 Learning project: a quick-commerce backend and frontend for concert accessories.
 Goal: learn system design and ecommerce patterns, and have a portfolio project
@@ -12,7 +12,7 @@ for internships and placements.
 ## Commands
 - Check Postgres is running: `pg_isready`
 - Run backend: `cd backend && ./mvnw spring-boot:run`
-- Run tests: `cd backend && ./mvnw test` (wipes and refills the `quickdrop_test` database)
+- Run tests: `cd backend && ./mvnw test` (wipes and refills the `glittr_test` database)
 - Run frontend: `cd frontend && npm run dev`
 
 ## How to work with me

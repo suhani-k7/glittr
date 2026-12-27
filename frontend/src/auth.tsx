@@ -9,7 +9,7 @@ interface Auth {
 }
 
 const AuthContext = createContext<Auth | null>(null);
-const STORAGE_KEY = 'quickdrop.session';
+const STORAGE_KEY = 'glittr.session';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   // localStorage keeps you logged in after a refresh, but any script on the page could read it.

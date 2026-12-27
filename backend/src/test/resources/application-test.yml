@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/quickdrop_test
+    url: jdbc:postgresql://localhost:5432/glittr_test
   flyway:
     clean-disabled: false     # tests start from an empty database
 
-quickdrop:
+glittr:
   jwt:
     secret: test-secret-that-is-at-least-32-bytes-long

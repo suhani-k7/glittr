@@ -1,4 +1,4 @@
-# QuickDrop: Requirements
+# Glittr: Requirements
 
 ## Goal
 A quick-commerce app for concert and rave accessories (star clips, ear cuffs,

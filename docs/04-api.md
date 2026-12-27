@@ -1,4 +1,4 @@
-# QuickDrop: API
+# Glittr: API
 
 Base URL: `http://localhost:8080`. Bodies are JSON. Money is integer paise.
 Send the login token as `Authorization: Bearer <token>`. Tokens last 24 hours.

@@ -1,4 +1,4 @@
-# QuickDrop
+# Glittr
 
 A quick-commerce app for concert accessories, built to learn system design. Enter a pincode,
 see what the nearest store has in stock, order, and follow the order to your door.
@@ -6,12 +6,12 @@ see what the nearest store has in stock, order, and follow the order to your doo
 Spring Boot 4.2.1, Java 25, PostgreSQL, React, TypeScript and Vite. Design notes are in [docs](docs).
 
 ## Before you start
-You need Java 25, Node.js, and PostgreSQL running on port 5432 with a user `quickdrop`
-(password `quickdrop`) that owns two databases. On a new machine, create them with:
+You need Java 25, Node.js, and PostgreSQL running on port 5432 with a user `glittr`
+(password `glittr`) that owns two databases. On a new machine, create them with:
 ```sh
-psql -d postgres -c "CREATE USER quickdrop WITH PASSWORD 'quickdrop'"
-psql -d postgres -c "CREATE DATABASE quickdrop OWNER quickdrop"
-psql -d postgres -c "CREATE DATABASE quickdrop_test OWNER quickdrop"
+psql -d postgres -c "CREATE USER glittr WITH PASSWORD 'glittr'"
+psql -d postgres -c "CREATE DATABASE glittr OWNER glittr"
+psql -d postgres -c "CREATE DATABASE glittr_test OWNER glittr"
 ```
 
 ## Run it
@@ -29,11 +29,11 @@ The password for all of them is `demo1234`.
 
 | Email | Role |
 |---|---|
-| customer@quickdrop.test | Customer |
-| staff@quickdrop.test | Store staff, Sector 14 (122001, 122003) |
-| staff2@quickdrop.test | Store staff, Cyber City (122002, 122008, 122010) |
-| rider@quickdrop.test | Rider |
-| admin@quickdrop.test | Admin (API only, no pages) |
+| customer@glittr.test | Customer |
+| staff@glittr.test | Store staff, Sector 14 (122001, 122003) |
+| staff2@glittr.test | Store staff, Cyber City (122002, 122008, 122010) |
+| rider@glittr.test | Rider |
+| admin@glittr.test | Admin (API only, no pages) |
 
 Try it: order as the customer with pincode 122001, pack the order as `staff`, then claim and
 deliver it as the rider. Use a private window for the second login, because each browser
@@ -44,7 +44,7 @@ remembers one login.
 - `./mvnw spring-boot:run` turns `dev` on by itself (a setting in `backend/pom.xml`).
 - The packaged jar does **not** turn `dev` on. It has no demo logins and refuses to start unless
   you set `JWT_SECRET` to at least 32 characters.
-- If you run `QuickdropApplication` from your IDE, set the active profile to `dev` there.
+- If you run `GlittrApplication` from your IDE, set the active profile to `dev` there.
 - Never turn on `dev` on a real server, and don't point a real server at a database that `dev` has used:
   the demo logins are already in it.
 
@@ -55,7 +55,7 @@ To run without `dev` you also need your first admin. Register normally, then run
 ```sh
 cd backend && ./mvnw test
 ```
-This **wipes and refills `quickdrop_test`** every time. Your `quickdrop` database is not touched.
+This **wipes and refills `glittr_test`** every time. Your `glittr` database is not touched.
 One test class: `./mvnw test -Dtest=CheckoutTests`.
 
 The frontend has no automated tests. `cd frontend && npm run build` checks types and builds it.
@@ -68,7 +68,7 @@ API=http://localhost:8080/api
 # Prints just the token from a login
 login() {
   curl -s $API/auth/login -H 'Content-Type: application/json' \
-    -d "{\"email\":\"$1@quickdrop.test\",\"password\":\"demo1234\"}" | sed 's/.*"token":"\([^"]*\)".*/\1/'
+    -d "{\"email\":\"$1@glittr.test\",\"password\":\"demo1234\"}" | sed 's/.*"token":"\([^"]*\)".*/\1/'
 }
 CUSTOMER=$(login customer); STAFF=$(login staff); RIDER=$(login rider); ADMIN=$(login admin)
 

@@ -1,4 +1,4 @@
-# QuickDrop: Database
+# Glittr: Database
 
 PostgreSQL. The schema lives in Flyway migrations and Hibernate only validates it.
 
@@ -7,8 +7,10 @@ PostgreSQL. The schema lives in Flyway migrations and Hibernate only validates i
 | V1: tables | `backend/src/main/resources/db/migration` | Always |
 | V2: stores, pincodes, products, stock | `backend/src/main/resources/db/migration` | Always |
 | V3: demo logins | `backend/src/main/resources/db/dev` | Only with the `dev` profile |
+| V4: demo logins move to `@glittr.test` | `backend/src/main/resources/db/dev` | Only with the `dev` profile |
+| V5: stores renamed to Glittr | `backend/src/main/resources/db/migration` | Always |
 
-The next migration must be **V4** or higher, in `db/migration`.
+The next migration must be **V6** or higher, in `db/migration`.
 
 ## Tables
 ```mermaid

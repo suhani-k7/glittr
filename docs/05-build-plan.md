@@ -1,4 +1,4 @@
-# QuickDrop: Build plan
+# Glittr: Build plan
 
 ## Done
 - [x] 1. Database: Flyway migrations, constraints, entities, seed data
@@ -10,7 +10,7 @@
 
 ## Next, in priority order
 - [ ] 1. Docker Compose: start PostgreSQL (and later Redis) with one command
-- [ ] 2. Testcontainers: tests start their own throwaway PostgreSQL instead of using `quickdrop_test`
+- [ ] 2. Testcontainers: tests start their own throwaway PostgreSQL instead of using `glittr_test`
 - [ ] 3. Redis caching for the catalog: cache products and store lookups, but always check stock in PostgreSQL at checkout
 - [ ] 4. Rate limiting on login: slow down password guessing
 - [ ] 5. Async rider assignment through a queue: offer packed orders to riders in the background

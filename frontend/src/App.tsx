@@ -44,7 +44,7 @@ export default function App() {
     <>
       <header>
         <Link to="/" className="brand">
-          QuickDrop
+          Glittr
         </Link>
         <nav>
           {isShopper && <NavLink to="/cart">Cart ({cart.count})</NavLink>}

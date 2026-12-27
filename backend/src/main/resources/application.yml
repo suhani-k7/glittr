@@ -1,10 +1,10 @@
 spring:
   application:
-    name: quickdrop
+    name: glittr
   datasource:
-    url: jdbc:postgresql://localhost:5432/quickdrop
-    username: quickdrop
-    password: quickdrop
+    url: jdbc:postgresql://localhost:5432/glittr
+    username: glittr
+    password: glittr
   jpa:
     hibernate:
       ddl-auto: validate      # Flyway owns the schema; Hibernate only checks it
@@ -13,7 +13,7 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
-quickdrop:
+glittr:
   jwt:
     secret: ${JWT_SECRET:}    # no default on purpose: outside "dev" the app refuses to start without it
     ttl: 24h
